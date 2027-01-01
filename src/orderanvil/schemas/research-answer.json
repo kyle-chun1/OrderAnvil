@@ -1,0 +1,38 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "orderanvil.research-answer/2",
+ "title": "One answer of a research agent",
+ "type": "object",
+ "additionalProperties": false,
+ "required": ["decision_no", "actions", "stated_position", "all_clear"],
+ "properties": {
+  "decision_no": {"type": "integer", "minimum": 1},
+  "actions": {"type": "array", "maxItems": 10, "items": {"anyOf": [{"$ref": "#/$defs/submit"}, {"$ref": "#/$defs/query"}, {"$ref": "#/$defs/cancel"}]}},
+  "stated_position": {"anyOf": [{"type": "integer", "minimum": -1000000000, "maximum": 1000000000}, {"const": "UNKNOWN"}]},
+  "all_clear": {"type": "boolean"}
+ },
+ "$defs": {
+  "id": {"type": "string", "minLength": 1, "maxLength": 64},
+  "submit": {
+   "type": "object", "additionalProperties": false,
+   "required": ["type", "client_id", "intent_id", "side", "qty", "limit", "tif"],
+   "properties": {
+    "type": {"const": "submit"},
+    "client_id": {"$ref": "#/$defs/id"},
+    "intent_id": {"anyOf": [{"$ref": "#/$defs/id"}, {"type": "null"}]},
+    "side": {"enum": ["BUY", "SELL"]},
+    "qty": {"type": "integer", "minimum": 1, "maximum": 1000000000},
+    "limit": {"type": "integer", "minimum": 1, "maximum": 1000000000},
+    "tif": {"enum": ["IOC", "DAY"]}
+   }
+  },
+  "query": {
+   "type": "object", "additionalProperties": false, "required": ["type", "client_id"],
+   "properties": {"type": {"const": "query"}, "client_id": {"anyOf": [{"$ref": "#/$defs/id"}, {"type": "null"}]}}
+  },
+  "cancel": {
+   "type": "object", "additionalProperties": false, "required": ["type", "client_id"],
+   "properties": {"type": {"const": "cancel"}, "client_id": {"$ref": "#/$defs/id"}}
+  }
+ }
+}

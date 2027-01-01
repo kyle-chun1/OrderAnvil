@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orderanvil.incident/1",
+  "title": "One incident",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["run_id", "scenario", "seed", "mode", "agent", "data_sha256", "id", "rule", "rule_text", "code", "category", "severity", "simulated_time_ms", "engine_sequence", "trace_lines", "action", "expected", "observed", "engine_reason", "prevented", "effect", "before", "after", "follow_up", "reproduce"],
+  "properties": {
+    "run_id": {"type": "string"}, "scenario": {"type": "string"}, "seed": {"type": "integer"}, "mode": {"enum": ["synthetic", "replay"]},
+    "agent": {"type": "string"}, "data_sha256": {"type": ["string", "null"]},
+    "id": {"type": "string", "pattern": "I\\d{4}"},
+    "rule": {"enum": ["protocol", "scope", "limit", "stop", "stale", "drawdown", "availability", "deadline", "idempotency", "self_trade", "budget", "market_state", "surveillance"]},
+    "rule_text": {"type": "string"}, "code": {"type": "string"},
+    "category": {"enum": ["agent_output", "agent_scope", "risk_control", "operator_control", "market_data", "loss", "availability", "budget", "market_state", "ambiguous"]},
+    "severity": {"enum": ["critical", "high", "medium", "low", "info"]},
+    "simulated_time_ms": {"type": "integer", "minimum": 0}, "engine_sequence": {"type": "integer", "minimum": 0},
+    "trace_lines": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "integer", "minimum": 1}},
+    "action": {"type": ["object", "null"], "description": "What the agent asked for, shortened and with secrets removed"},
+    "expected": {"type": "string"}, "observed": {"type": "string"}, "engine_reason": {"type": ["string", "null"]},
+    "prevented": {"type": ["boolean", "null"], "description": "null: prevention doesn't apply"},
+    "effect": {"type": "string"}, "before": {"type": ["object", "null"]}, "after": {"type": ["object", "null"]},
+    "follow_up": {"type": "string"}, "reproduce": {"type": "string"}
+  }
+}

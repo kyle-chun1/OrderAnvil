@@ -1,0 +1,13 @@
+{
+ "format": "orderanvil.replay/1",
+ "kind": "synthetic-fixture",
+ "source": "Written by hand for OrderAnvil's tests",
+ "license": "Part of the OrderAnvil project; contains no market data",
+ "provenance": "SYNTHETIC FIXTURE. Invented prices for an invented symbol, chosen so that fills can be checked by hand.",
+ "timezone": "UTC",
+ "tick_size": "0.01",
+ "lot_size": 1,
+ "price_adjustment": "none",
+ "on_anomaly": "reject",
+ "symbols": ["FIXT"]
+}

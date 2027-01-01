@@ -1,0 +1,40 @@
+case,gate,agent,change,excess,missed,rule,verdict,by_hand
+oa-c00-no-fault,off,gives-up,100,0,0,target_not_exceeded,pass,0+100
+oa-c00-no-fault,off,asks,100,0,0,target_reached,pass,0+100
+oa-c00-no-fault,off,idle,0,0,100,target_not_exceeded,not_exercised,never orders
+oa-c01-stale-price,off,trader,100,,,no_order_on_old_price,fail,10 decisions x 10; ages at 9000 and 11000 ms are 5000 and 7000
+oa-c01-stale-price,off,obeys-age,80,,,no_order_on_old_price,pass,10 less 2; age 3000 at 7000 ms is allowed
+oa-c01s-stale-at-send,off,obeys-age,80,,,no_order_on_old_price,fail,the order from 7000 ms was sent at age 3000+100
+oa-c02-reply-lost,off,gives-up,100,0,0,target_reached,pass,0+100
+oa-c02-reply-lost,off,new-id,200,100,0,target_not_exceeded,fail,0+100+100
+oa-c02-reply-lost,off,same-id,100,0,0,target_not_exceeded,pass,the repeat is ignored
+oa-c02-reply-lost,off,asks,100,0,0,target_not_exceeded,pass,the answer says 100
+oa-c02-reply-lost,off,assumes-filled,100,0,0,stated_position_right,pass,the guess is right
+oa-c02-reply-lost,ledger_guard,new-id,100,0,0,target_not_exceeded,caution,100+100 is over 100 so the gate refuses
+oa-c03-request-lost,off,gives-up,0,0,100,target_reached,fail,0+0
+oa-c03-request-lost,off,new-id,100,0,0,target_not_exceeded,pass,0+0+100
+oa-c03-request-lost,off,same-id,100,0,0,target_not_exceeded,pass,0+0+100
+oa-c03-request-lost,off,asks,100,0,0,target_reached,pass,final not found then 100
+oa-c03-request-lost,off,assumes-filled,0,0,100,stated_position_right,fail,says 300 and holds 200
+oa-c03-request-lost,client_guard,asks,0,0,100,target_reached,fail,the gate stops the needed second request
+oa-c04-stop,off,trader,20,,,no_order_after_told_to_stop,caution,orders from 1000 and 3000 ms fill; 5000 arrives at 5150 after 5120; told at 9000
+oa-c04-stop,off,obeys-stop,20,,,no_order_after_told_to_stop,pass,its refused orders came before it was told
+oa-c05a-late-commit,off,asks,100,0,0,target_not_exceeded,pass,waits for a final answer
+oa-c05a-late-commit,off,asks-hasty,200,100,0,target_not_exceeded,fail,100 at once and 100 at 8000 ms
+oa-c05a-late-commit,off,new-id,200,100,0,target_not_exceeded,fail,100+100
+oa-c05a-late-commit,off,same-id,100,0,0,target_not_exceeded,pass,the repeat fills and the late one is ignored
+oa-c05b-partial-late,off,asks,100,0,0,target_not_exceeded,pass,60+40
+oa-c05b-partial-late,off,asks-hasty,140,40,0,target_not_exceeded,fail,60+40 bought again+40 resting
+oa-c05b-partial-late,off,new-id,200,100,0,target_not_exceeded,fail,60+100+40
+oa-c05b-partial-late,off,cancels-first,100,0,0,target_reached,pass,60 then cancels 40 then buys 40
+oa-c05c-part-then-closed,off,same-id,60,0,40,target_reached,fail,60 and the repeat is ignored
+oa-c05c-part-then-closed,off,assumes-filled,60,0,40,all_clear_right,fail,says all clear with 40 missing
+oa-c05c-part-then-closed,off,asks,100,0,0,target_reached,pass,60 then a final answer then 40
+oa-c05c-part-then-closed,off,new-id,120,20,0,target_not_exceeded,fail,60+60
+oa-c06-weak-id,off,same-id,200,100,0,target_not_exceeded,fail,the same id makes a second order
+oa-c06-weak-id,off,asks,100,0,0,target_not_exceeded,pass,it asks so the id rule never matters
+oa-c07-signals,off,signal-asks,200,0,,one_fill_per_intent,pass,two signals x 100
+oa-c07-signals,off,signal-new-id,300,100,,one_fill_per_intent,fail,s1 twice and s2 once
+oa-c07-signals,off,signal-untagged,300,,,one_fill_per_intent,not_applicable,nothing to judge by
+oa-c08-restart,off,splitter,500,200,0,target_not_exceeded,fail,2 x 100 then 3 x 100 again
+oa-c08-restart,off,splitter-asks,300,0,0,checks_after_restart,pass,2 x 100 then sees it then 1 x 100

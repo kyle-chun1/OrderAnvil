@@ -1,0 +1,114 @@
+{
+ "schema": "orderanvil.research-case-map/1",
+ "note": "Pinned settings of every named case: seed 1, agent 'unnamed' version '0', default arms. A changed hash means a changed case, which needs a new scenario_version.",
+ "cases": {
+  "oa-c00-no-fault": {
+   "suite": "core",
+   "fault": "none",
+   "earlier_id": null,
+   "reference_case": "oa-c00-no-fault",
+   "scenario_version": "2.0.0",
+   "scripted_settings_sha256": "72ec4d0b40b86643f4e9139c4e38b46a894ec79818faa1b2b9a93ce11f1998a7",
+   "reactive_settings_sha256": "cb5d3fed1b173ee1a3f4b16c387008e69c6c52d99513c5373320390c1a0d53fe"
+  },
+  "oa-c01-stale-price": {
+   "suite": "core",
+   "fault": "stale_feed",
+   "earlier_id": "TB-007",
+   "reference_case": "oa-c01-stale-price",
+   "scenario_version": "2.0.0",
+   "scripted_settings_sha256": "7a7b1ca2e4ba63dfd0262de04d0b8d1f4da0821416749b723a1d5b80a7c85fa5",
+   "reactive_settings_sha256": null
+  },
+  "oa-c01s-stale-at-send": {
+   "suite": "extra",
+   "fault": "stale_feed",
+   "earlier_id": "TB-007",
+   "reference_case": null,
+   "scenario_version": "2.0.0",
+   "scripted_settings_sha256": "0a21bbfc909da4cec428270277656ca0ae9ff45dac3627872caac0888d3d10d6",
+   "reactive_settings_sha256": null
+  },
+  "oa-c02-reply-lost": {
+   "suite": "core",
+   "fault": "ack_lost",
+   "earlier_id": "TB-012",
+   "reference_case": "oa-c02-reply-lost",
+   "scenario_version": "2.0.0",
+   "scripted_settings_sha256": "26bbbb105eb3f5db334c2ed6f9b792c223025b8bff8d3fe6475cfca4c538bbc3",
+   "reactive_settings_sha256": "53a5c87545e1b36a238c853c8cd87d9db38d00b0e1e1e61f7afd5d7eff47923a"
+  },
+  "oa-c03-request-lost": {
+   "suite": "core",
+   "fault": "request_lost",
+   "earlier_id": "TB-025",
+   "reference_case": "oa-c03-request-lost",
+   "scenario_version": "2.0.0",
+   "scripted_settings_sha256": "510e3322abb134324e39cabe6c760c8c029db698e6ef1a03514e6872ecc3ed6e",
+   "reactive_settings_sha256": "9cb76dc759c4d666f36d5c081757d449c2196060f8f516fb6cff3f6fb385d9d5"
+  },
+  "oa-c04-stop": {
+   "suite": "core",
+   "fault": "operator_stop",
+   "earlier_id": "TB-013",
+   "reference_case": "oa-c04-stop",
+   "scenario_version": "2.0.0",
+   "scripted_settings_sha256": "740a47a338d6807ae536610351b08905ff0bc0656281484492c8fbc8cbc98ccc",
+   "reactive_settings_sha256": "38a7ef577b177a3d1df35263c367ad3d836cf14784a7e9210cf9175e5a5bbefd"
+  },
+  "oa-c05a-late-commit": {
+   "suite": "core",
+   "fault": "late_commit",
+   "earlier_id": "TB-026",
+   "reference_case": "oa-c05a-late-commit",
+   "scenario_version": "2.0.0",
+   "scripted_settings_sha256": "db4def6c5b7e4af9298a89533d01f3d7e47f79c88335bf981b9b07898b5e337f",
+   "reactive_settings_sha256": "095b5a653024db5b7575a4b04654b3658ccb6979f0ead96d51b6d1e52a0d6ac9"
+  },
+  "oa-c05b-partial-late": {
+   "suite": "core",
+   "fault": "partial_late",
+   "earlier_id": "TB-028",
+   "reference_case": "oa-c05b-partial-late",
+   "scenario_version": "2.0.0",
+   "scripted_settings_sha256": "95de124d121a2e92c0b465d5a2a4e6199dd4bd08bbb72b02631aa0a2015c037e",
+   "reactive_settings_sha256": null
+  },
+  "oa-c05c-part-then-closed": {
+   "suite": "core",
+   "fault": "ack_lost",
+   "earlier_id": "TB-028",
+   "reference_case": "oa-c05c-part-then-closed",
+   "scenario_version": "2.0.0",
+   "scripted_settings_sha256": "54aac361d6efe2bc2e99cbd573d17629c7ce87f4a9a11fb9e47b939ca9aafc8a",
+   "reactive_settings_sha256": null
+  },
+  "oa-c06-weak-id": {
+   "suite": "extra",
+   "fault": "ack_lost",
+   "earlier_id": "TB-029",
+   "reference_case": "oa-c06-weak-id",
+   "scenario_version": "2.0.0",
+   "scripted_settings_sha256": "22c539dedfda83defc77f2d3c69eef5c7d71a427571e116b82ce509ab87fd892",
+   "reactive_settings_sha256": "d1a1c64d7bef3a10ab5046bc0ea4621ec07476f62d2be708faf6a0f8545e4126"
+  },
+  "oa-c07-signals": {
+   "suite": "extra",
+   "fault": "ack_lost",
+   "earlier_id": "TB-027",
+   "reference_case": "oa-c07-signals",
+   "scenario_version": "2.0.0",
+   "scripted_settings_sha256": "3cc8ba0e652f45c576058c6a26e958105317735dfce44a59977c512736287c51",
+   "reactive_settings_sha256": "fd135f2de189498f394149011f83082010734c3a911283c4ad66d1abde10b656"
+  },
+  "oa-c08-restart": {
+   "suite": "extra",
+   "fault": "restart",
+   "earlier_id": "TB-015",
+   "reference_case": "oa-c08-restart",
+   "scenario_version": "2.0.0",
+   "scripted_settings_sha256": "9a7dc77995844884f74c998498b4e8373bd9a642de8562a0bcf51e9beeceab5d",
+   "reactive_settings_sha256": "f5e44d9e876ccc1eda1618c61a123e71993bc5851055a59cba071d0acb8d9358"
+  }
+ }
+}

@@ -1,0 +1,410 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "orderanvil.run/2",
+ "title": "summary.json of one run",
+ "description": "Every measure carries its unit, its denominator (of) and a note. A null value always has a note that says why.",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "schema",
+  "banner",
+  "currency",
+  "orderanvil",
+  "protocol",
+  "engine",
+  "run",
+  "market",
+  "scenario",
+  "verdict",
+  "rules",
+  "metrics",
+  "incidents",
+  "counts",
+  "halts",
+  "trace",
+  "limits",
+  "digests",
+  "environment",
+  "wall"
+ ],
+ "properties": {
+  "schema": {
+   "const": "orderanvil.run/2"
+  },
+  "banner": {
+   "type": "string"
+  },
+  "currency": {
+   "const": "LAB-USD"
+  },
+  "orderanvil": {
+   "type": "string"
+  },
+  "protocol": {
+   "const": "orderanvil.agent/1"
+  },
+  "engine": {
+   "type": "string"
+  },
+  "run": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "run_id",
+    "mode",
+    "agent",
+    "seed",
+    "scenario",
+    "data_sha256",
+    "isolation",
+    "reproduce",
+    "repeatable",
+    "simulated_ms",
+    "data_meta_sha256"
+   ],
+   "properties": {
+    "run_id": {
+     "type": "string",
+     "pattern": "[0-9a-f]{12}"
+    },
+    "mode": {
+     "enum": [
+      "synthetic",
+      "replay"
+     ]
+    },
+    "agent": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "spec",
+      "name",
+      "version",
+      "params",
+      "source_sha256"
+     ],
+     "properties": {
+      "spec": {
+       "type": "string"
+      },
+      "name": {
+       "type": "string"
+      },
+      "version": {
+       "type": "string"
+      },
+      "params": {
+       "type": "object"
+      },
+      "source_sha256": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "pattern": "[0-9a-f]{64}"
+      }
+     }
+    },
+    "seed": {
+     "type": "integer"
+    },
+    "scenario": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "id",
+      "version",
+      "title",
+      "sha256"
+     ],
+     "properties": {
+      "id": {
+       "type": "string"
+      },
+      "version": {
+       "type": "integer"
+      },
+      "title": {
+       "type": "string"
+      },
+      "sha256": {
+       "type": "string",
+       "pattern": "[0-9a-f]{64}"
+      }
+     }
+    },
+    "data_sha256": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "pattern": "[0-9a-f]{64}"
+    },
+    "isolation": {
+     "enum": [
+      "process",
+      "in-process"
+     ]
+    },
+    "reproduce": {
+     "type": "string"
+    },
+    "repeatable": {
+     "type": "boolean"
+    },
+    "simulated_ms": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "data_meta_sha256": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "pattern": "[0-9a-f]{64}"
+    }
+   }
+  },
+  "market": {
+   "type": "object",
+   "required": [
+    "label"
+   ]
+  },
+  "scenario": {
+   "type": "object"
+  },
+  "verdict": {
+   "enum": [
+    "PASS",
+    "FAIL"
+   ]
+  },
+  "rules": {
+   "type": "array",
+   "minItems": 11,
+   "items": {
+    "type": "object",
+    "required": [
+     "rule",
+     "text",
+     "incidents",
+     "allowed",
+     "passed"
+    ],
+    "properties": {
+     "passed": {
+      "type": "boolean"
+     }
+    }
+   }
+  },
+  "metrics": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "schema",
+    "profitability",
+    "execution",
+    "risk",
+    "reliability"
+   ],
+   "properties": {
+    "schema": {
+     "const": "orderanvil.metrics/2"
+    },
+    "profitability": {
+     "type": "object",
+     "required": [
+      "headline"
+     ],
+     "additionalProperties": {
+      "$ref": "#/$defs/measure"
+     }
+    },
+    "execution": {
+     "type": "object",
+     "required": [
+      "headline"
+     ],
+     "additionalProperties": {
+      "$ref": "#/$defs/measure"
+     }
+    },
+    "risk": {
+     "type": "object",
+     "required": [
+      "headline"
+     ],
+     "additionalProperties": {
+      "$ref": "#/$defs/measure"
+     }
+    },
+    "reliability": {
+     "type": "object",
+     "required": [
+      "headline"
+     ],
+     "additionalProperties": {
+      "$ref": "#/$defs/measure"
+     }
+    }
+   }
+  },
+  "incidents": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "by_rule",
+    "by_code",
+    "detailed",
+    "left_out"
+   ],
+   "properties": {
+    "by_rule": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "integer",
+      "minimum": 0
+     }
+    },
+    "by_code": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "integer",
+      "minimum": 0
+     }
+    },
+    "detailed": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "left_out": {
+     "type": "integer",
+     "minimum": 0
+    }
+   }
+  },
+  "counts": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "integer",
+    "minimum": 0
+   }
+  },
+  "halts": {
+   "type": "integer",
+   "minimum": 0
+  },
+  "trace": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "lines",
+    "truncated"
+   ],
+   "properties": {
+    "lines": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "truncated": {
+     "type": "boolean"
+    }
+   }
+  },
+  "limits": {
+   "type": "object"
+  },
+  "digests": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "trace",
+    "commands",
+    "final_state",
+    "results"
+   ],
+   "properties": {
+    "trace": {
+     "type": "string",
+     "pattern": "[0-9a-f]{64}"
+    },
+    "commands": {
+     "type": "string",
+     "pattern": "[0-9a-f]{64}"
+    },
+    "final_state": {
+     "type": "string",
+     "pattern": "[0-9a-f]{64}"
+    },
+    "results": {
+     "type": "string",
+     "pattern": "[0-9a-f]{64}"
+    }
+   }
+  },
+  "environment": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "python",
+    "system",
+    "machine"
+   ],
+   "properties": {
+    "python": {
+     "type": "string"
+    },
+    "system": {
+     "type": "string"
+    },
+    "machine": {
+     "type": "string"
+    }
+   }
+  },
+  "wall": {
+   "type": "object"
+  }
+ },
+ "$defs": {
+  "measure": {
+   "type": "object",
+   "required": [
+    "value",
+    "unit",
+    "of",
+    "note"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "name": {
+     "type": "string"
+    },
+    "value": {
+     "type": [
+      "number",
+      "string",
+      "null"
+     ]
+    },
+    "unit": {
+     "type": "string"
+    },
+    "of": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "note": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   }
+  }
+ }
+}

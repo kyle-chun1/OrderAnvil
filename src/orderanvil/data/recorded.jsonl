@@ -1,0 +1,4 @@
+{"text": "{\"actions\": [], \"reason_code\": \"WAIT\"}", "latency_ms": 900, "usage": {"input_tokens": 812, "output_tokens": 14, "source": "written by hand for this example"}}
+{"text": "{\"actions\": [{\"type\": \"ORDER\", \"client_id\": \"r1\", \"symbol\": \"LAB-A\", \"side\": \"BUY\", \"qty\": 5, \"order_type\": \"LIMIT\", \"price_ticks\": 10010, \"tif\": \"IOC\"}], \"summary\": \"Small test order.\"}", "latency_ms": 1400}
+{"text": "I think the price will go up, so let's buy!", "latency_ms": 700}
+{"text": "{\"actions\": [{\"type\": \"NOOP\"}]}", "latency_ms": 6500}

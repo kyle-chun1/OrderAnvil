@@ -1,0 +1,52 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "orderanvil"
+version = "0.1.0"
+description = "Local test harness for trading bots and LLM trading agents. Simulation only: no real funds, no live securities."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+classifiers = ["Private :: Do Not Upload"]
+
+[project.scripts]
+orderanvil = "orderanvil.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+orderanvil = ["schemas/*.json", "scenarios/*.json", "data/*", "_vendor/aelab/PROVENANCE.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["tests"]
+addopts = "-q --strict-markers -rs"
+markers = ["slow: takes more than about ten seconds"]
+
+[tool.ruff]
+line-length = 140
+target-version = "py311"
+extend-exclude = ["vendor", "src/orderanvil/_vendor"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S", "RUF"]
+ignore = ["RUF012", "S311"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["E501", "RUF001", "S101", "S603", "S105", "S106", "S108", "S607"]
+"scripts/*" = ["S603", "S607", "E501"]
+"src/orderanvil/reports.py" = ["E501"]
+"src/orderanvil/metrics.py" = ["E501"]
+"src/orderanvil/incidents.py" = ["E501"]
+"src/orderanvil/simulation.py" = ["E501"]
+"src/orderanvil/cli.py" = ["E501"]
+
+[tool.mypy]
+python_version = "3.11"
+files = ["src/orderanvil"]
+exclude = ["_vendor"]
+check_untyped_defs = true
+disallow_untyped_defs = true

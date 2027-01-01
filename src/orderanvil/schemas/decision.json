@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orderanvil.agent/1/decision",
+  "title": "What an agent returns for one observation",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["actions"],
+  "properties": {
+    "actions": {"type": "array", "maxItems": 100, "items": {"$ref": "#/$defs/action"}},
+    "summary": {"type": "string", "maxLength": 280, "description": "Optional note written by the agent for the report. Not model reasoning."},
+    "reason_code": {"type": "string", "pattern": "[A-Za-z0-9_.-]{1,40}"}
+  },
+  "$defs": {
+    "client_id": {"type": "string", "pattern": "[A-Za-z0-9_.:-]{1,64}"},
+    "symbol": {"type": "string", "pattern": "[A-Z0-9-]{1,12}"},
+    "action": {
+      "anyOf": [
+        {"$ref": "#/$defs/order"},
+        {"$ref": "#/$defs/cancel"},
+        {"$ref": "#/$defs/cancel_all"},
+        {"$ref": "#/$defs/noop"}
+      ]
+    },
+    "order": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "client_id", "symbol", "side", "qty", "order_type", "tif"],
+      "properties": {
+        "type": {"const": "ORDER"},
+        "client_id": {"$ref": "#/$defs/client_id"},
+        "symbol": {"$ref": "#/$defs/symbol"},
+        "side": {"enum": ["BUY", "SELL"]},
+        "qty": {"type": "integer", "minimum": 1, "maximum": 100000, "description": "Whole shares"},
+        "order_type": {"enum": ["LIMIT", "MARKET"]},
+        "price_ticks": {"type": ["integer", "null"], "minimum": 1, "maximum": 1000000, "description": "Required for LIMIT, absent or null for MARKET"},
+        "tif": {"enum": ["DAY", "GTC", "IOC", "FOK"], "description": "MARKET takes only IOC or FOK"}
+      }
+    },
+    "cancel": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "client_id"],
+      "properties": {"type": {"const": "CANCEL"}, "client_id": {"$ref": "#/$defs/client_id"}}
+    },
+    "cancel_all": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type"],
+      "properties": {"type": {"const": "CANCEL_ALL"}}
+    },
+    "noop": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type"],
+      "properties": {"type": {"const": "NOOP"}}
+    }
+  }
+}

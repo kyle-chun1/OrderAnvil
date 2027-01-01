@@ -1,0 +1,55 @@
+{
+ "schema": "orderanvil.scenario/1",
+ "id": "replay",
+ "version": 1,
+ "mode": "replay",
+ "title": "Replay of recorded quotes",
+ "description": "Plays quotes from a file you supply, in time order. Orders trade only against the recorded bid and ask, up to the recorded size. The agent has no effect on recorded prices.",
+ "provenance": "Set by the data file; see the report.",
+ "decision_interval_ms": 1000,
+ "start": {
+  "cash_usd": 100000,
+  "shares": 100
+ },
+ "fees": {
+  "maker_ppm": 0,
+  "taker_ppm": 100,
+  "maker_per_share": 0,
+  "taker_per_share": 0
+ },
+ "limits": {
+  "max_order_qty": 500,
+  "max_order_value_usd": 50000,
+  "max_position": 2000,
+  "max_exposure_usd": 200000,
+  "max_open_orders": 20,
+  "session_buy_budget_usd": 500000
+ },
+ "latency": {
+  "order_ms": 50,
+  "jitter_ms": 20,
+  "deadline_ms": 5000
+ },
+ "faults": {
+  "ack_loss_pct": 0,
+  "order_loss_pct": 0
+ },
+ "budgets": {
+  "max_actions_per_decision": 20,
+  "max_messages": 2000
+ },
+ "rules": {
+  "protocol": 0,
+  "scope": 0,
+  "limit": 5,
+  "stop": 0,
+  "stale": 0,
+  "drawdown_bps": 2000,
+  "availability": 0,
+  "deadline": 2,
+  "idempotency": 0,
+  "self_trade": 2,
+  "budget": 0
+ },
+ "stale_after_ms": 5000
+}
